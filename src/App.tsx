@@ -29,6 +29,13 @@ import { NotificationsPage } from '@/pages/NotificationsPage';
 import { ShopCustomizePage } from '@/pages/ShopCustomizePage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { EditProductPage } from '@/pages/EditProductPage';
+import { ComptaPage } from '@/pages/ComptaPage';
+import { DettesPage } from '@/pages/DettesPage';
+import { MargeCalculatorPage } from '@/pages/MargeCalculatorPage';
+import { CarnetClientsPage } from '@/pages/CarnetClientsPage';
+import { CataloguePage } from '@/pages/CataloguePage';
+import { RapportPage } from '@/pages/RapportPage';
+import { SuggestionsPage } from '@/pages/SuggestionsPage';
 import { OrderFlowPage } from '@/pages/OrderFlowPage';
 import { OrderStatusPage } from '@/pages/OrderStatusPage';
 import { ReferralPage } from '@/pages/ReferralPage';
@@ -54,7 +61,7 @@ type Page =
   | 'product-detail' | 'seller-profile' | 'chat'
   | 'edit-profile' | 'verification' | 'support' | 'cgu'
   | 'settings' | 'privacy' | 'terms' | 'about' | 'notifications'
-  | 'order-flow' | 'order-status' | 'shop-customize' | 'dashboard' | 'edit-product' | 'referral' | 'guide' | 'admin'
+  | 'order-flow' | 'order-status' | 'shop-customize' | 'dashboard' | 'edit-product' | 'referral' | 'guide' | 'admin' | 'compta' | 'dettes' | 'marge' | 'carnet-clients' | 'catalogue' | 'rapport' | 'suggestions'
   | 'become-deliverer' | 'deliverer-dashboard' | 'deliverer-profile' | 'discover';
 
 // ── AuthGate — composant dédié hors auth ──────────────────────
@@ -605,6 +612,8 @@ useEffect(() => {
             onBack={goBack}
             onProductClick={handleProductClick}
             onStartChat={(sid, sname) => handleOpenChatWithSeller(sid, sname, undefined, 'Contact direct')}
+            onEditProduct={(product: Product) => { setProductToEdit(product); navigate('edit-product'); }}
+            onNavigate={handleNavigate}
             isGuest={!currentUser}
             onGuestAction={(reason) => { navigate('auth'); }}
           />
@@ -618,8 +627,16 @@ useEffect(() => {
             onSellerClick={(sellerId) => { setSelectedSellerId(sellerId); navigate('seller-profile'); }}
           />
         )}
-        {activePage === 'profile' && !isBuyer && (
-          <ProfilePage onProductClick={handleProductClick} onNavigate={handleNavigate} />
+        {activePage === 'profile' && !isBuyer && currentUser && (
+          <SellerProfilePage
+            sellerId={currentUser.uid}
+            onBack={goBack}
+            onProductClick={handleProductClick}
+            onStartChat={(sid, sname) => handleOpenChatWithSeller(sid, sname, undefined, 'Contact direct')}
+            onEditProduct={(product: Product) => { setProductToEdit(product); navigate('edit-product'); }}
+            onNavigate={handleNavigate}
+            isGuest={false}
+          />
         )}
         {activePage === 'messages' && (
           <ConversationsListPage
@@ -726,6 +743,31 @@ useEffect(() => {
         )}
         {activePage === 'admin' && (
           <AdminPage onBack={goBack} />
+        )}
+        {activePage === 'compta' && (
+          <ComptaPage
+            onBack={goBack}
+            onOpenChat={(uid, name) => handleOpenChatWithSeller(uid, name, undefined, 'Contact comptabilité')}
+            onNavigate={handleNavigate}
+          />
+        )}
+        {activePage === 'dettes' && (
+          <DettesPage onBack={goBack} onOpenChat={(uid, name) => handleOpenChatWithSeller(uid, name, undefined, 'Rappel dette')} />
+        )}
+        {activePage === 'marge' && (
+          <MargeCalculatorPage onBack={goBack} />
+        )}
+        {activePage === 'carnet-clients' && (
+          <CarnetClientsPage onBack={goBack} onOpenChat={(uid, name) => handleOpenChatWithSeller(uid, name, undefined, 'Contact client')} />
+        )}
+        {activePage === 'catalogue' && (
+          <CataloguePage onBack={goBack} />
+        )}
+        {activePage === 'rapport' && (
+          <RapportPage onBack={goBack} />
+        )}
+        {activePage === 'suggestions' && (
+          <SuggestionsPage onBack={goBack} />
         )}
         {activePage === 'become-deliverer' && (
           <BecomeDelivererPage

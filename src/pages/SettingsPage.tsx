@@ -180,6 +180,36 @@ export function SettingsPage({ onBack, onNavigate, role = 'seller' }: SettingsPa
               onClick={() => onNavigate('shop-customize')}
             />
           )}
+          {/* Comptabilité — visible pour tous, accès conditionnel au badge */}
+          {(userProfile?.isVerified || userProfile?.isPremium) ? (
+            <SettingItem
+              icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>}
+              label="💰 Ma Comptabilité"
+              sublabel="Recettes · Dépenses · Bénéfice net"
+              onClick={() => onNavigate('compta')}
+              badge="Actif"
+            />
+          ) : (
+            <button
+              onClick={() => onNavigate('verification')}
+              className="w-full flex items-center gap-4 px-6 py-5 hover:bg-slate-50 active:bg-slate-100 transition-all text-left group">
+              <div className="w-11 h-11 rounded-2xl bg-amber-50 flex items-center justify-center flex-shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[13px] font-bold text-slate-900">💰 Ma Comptabilité</p>
+                <p className="text-[10px] text-amber-600 font-bold mt-0.5 leading-tight">
+                  🔒 Réservé aux Vendeurs Vérifiés · Active ton badge →
+                </p>
+              </div>
+              <span className="text-[9px] font-black px-2.5 py-1 rounded-full text-white bg-amber-500 uppercase tracking-widest flex-shrink-0 mr-1">
+                Vérifié requis
+              </span>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" className="text-slate-200">
+                <path d="M9 18l6-6-6-6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+          )}
           {!isBuyer && (
             <div className="divide-y divide-slate-50">
               {/* Moyens de paiement */}
@@ -246,6 +276,38 @@ export function SettingsPage({ onBack, onNavigate, role = 'seller' }: SettingsPa
               </div>
             </div>
           )}
+          {/* Outils vendeur */}
+          <SettingItem
+            icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>}
+            label="📇 Carnet Clients"
+            sublabel="Mini-CRM · Relance WhatsApp · CA par client"
+            onClick={() => onNavigate('carnet-clients')}
+          />
+          <SettingItem
+            icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>}
+            label="🖼️ Catalogue WhatsApp"
+            sublabel="Partage tous tes articles en 1 tap"
+            onClick={() => onNavigate('catalogue')}
+          />
+          <SettingItem
+            icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>}
+            label="📊 Calculateur de Marge"
+            sublabel="Est-ce que je gagne vraiment ?"
+            onClick={() => onNavigate('marge')}
+          />
+          <SettingItem
+            icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>}
+            label="📬 Rapport Hebdomadaire"
+            sublabel="Tes stats de la semaine en un coup d'œil"
+            onClick={() => onNavigate('rapport')}
+          />
+          {/* Journal de dettes */}
+          <SettingItem
+            icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>}
+            label="📒 Journal de Dettes"
+            sublabel="Suivi des ventes à crédit · Rappel WhatsApp"
+            onClick={() => onNavigate('dettes')}
+          />
           {/* Changer de mode */}
           <SettingItem
             icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2.2" strokeLinecap="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>}
@@ -328,6 +390,12 @@ export function SettingsPage({ onBack, onNavigate, role = 'seller' }: SettingsPa
             label="Guide utilisateur"
             sublabel="Toutes les fonctionnalités expliquées"
             onClick={() => onNavigate('guide')}
+          />
+          <SettingItem
+            icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="2.2" strokeLinecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>}
+            label="📍 Suggérer un quartier ou catégorie"
+            sublabel="Ajoute ce qui manque sur Brumerie"
+            onClick={() => onNavigate('suggestions')}
           />
           <SettingItem
             icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" strokeWidth="2.2" strokeLinecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>}
